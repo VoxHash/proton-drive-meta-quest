@@ -1,12 +1,14 @@
-# proton-drive-meta-quest docs
+# Proton Drive for Meta Quest — docs
 
-VoxHash Technologies packaging of Proton Drive (GPL) for Meta Quest 3.
+Unofficial Meta Quest packaging for Proton’s GPL Android Drive app.
 
 - [Getting started](getting-started.md)
 - [Quick start](quick-start.md)
 - [Installation](installation.md)
 - [Configuration](configuration.md)
 - [Usage](usage.md)
+- [SSO on Horizon](sso-horizon.md)
+- [Share-intent / picker UX](share-intent-picker.md)
 - [CLI](cli.md)
 - [API](api.md)
 - [Architecture](architecture.md)

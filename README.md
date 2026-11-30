@@ -22,16 +22,19 @@ Not affiliated with Proton AG or Meta Platforms. Proton Drive is a trademark of 
 
 ```bash
 # Developer Mode enabled on Quest; adb devices -l shows Quest 3 with state "device"
+# If lsusb shows Quest but adb does not: export ANDROID_ADB_SERVER_PORT=<port with Quest_3>
 # Requires JDK 17 + writable Android SDK (see Configuration / SUPPORT.md)
 ./scripts/install-quest.sh
 ./scripts/e2e-quest.sh
+./scripts/e2e-sso-horizon.sh
 # After sign-in on the headset:
 ./scripts/e2e-postlogin.sh
+./scripts/e2e-share-intent.sh
 ```
 
-In the headset: sign in with Proton **email and password**. If you get “incorrect password” despite a known-good account, Horizon’s keyboard likely mangled symbols — focus the password field and run `PROTON_PASSWORD='…' ./scripts/quest-enter-password.sh` from this PC.
+In the headset: sign in with Proton **email and password** (preferred). Organization SSO works best-effort — see [docs/sso-horizon.md](docs/sso-horizon.md). If you get “incorrect password” despite a known-good account, Horizon’s keyboard likely mangled symbols — focus the password field and run `PROTON_PASSWORD='…' ./scripts/quest-enter-password.sh` from this PC.
 
-Post-login e2e proves browse/download and an unattended upload via FileProvider + `drive://` (Horizon screencap is often blank — trust `VERDICT.txt`).
+Post-login e2e proves browse/download and an unattended upload via FileProvider + `drive://` (Horizon screencap is often blank — trust `VERDICT.txt`). Picker/share UX: [docs/share-intent-picker.md](docs/share-intent-picker.md).
 
 ## Installation
 
@@ -74,9 +77,12 @@ Local desktop reference ([proton-drive-desktop](https://github.com/VoxHash/proto
 | Variable / flag | Meaning |
 | --- | --- |
 | `QUEST_SERIAL` | Force ADB serial (otherwise auto-detects `eureka` / Quest 3) |
+| `ANDROID_ADB_SERVER_PORT` | ADB server port when another daemon already owns the Quest USB |
 | `JAVA_HOME` | JDK 17 for from-source builds (default `~/.local/jvm/jdk-17.0.20.1+1`) |
 | `ANDROID_HOME` | Android SDK root (writable; default `~/Android/Sdk`) |
 | `PROTON_PKG` | Override package id for launch/e2e |
+
+Full table: [docs/configuration.md](docs/configuration.md).
 
 ## Examples
 

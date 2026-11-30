@@ -12,16 +12,18 @@ Unofficial Meta Quest packaging for Proton Drive Android (GPL). Keep milestones 
 - Unattended upload e2e via FileProvider `cache_tmp` + `drive://` VIEW deeplink (patch `0003`)
 - Documentation kit (README, docs/, issue & PR templates, SECURITY/SUPPORT)
 - GitHub Release with Quest debug APK asset (when built locally)
+- SSO on Horizon docs — `protondrive://…/sso/login` deep-link / Custom Tabs / PC-assist edge cases (`docs/sso-horizon.md`, `scripts/e2e-sso-horizon.sh`)
+- Share-intent / picker UX notes — FileProvider deeplink vs Horizon picker confirm (`docs/share-intent-picker.md`, `scripts/e2e-share-intent.sh`)
+- Ops alignment with protonvpn-meta-quest — `ANDROID_ADB_SERVER_PORT` multi-adb hint in `quest-device.sh` / configuration / troubleshooting
 
 ## Next
 
-1. **SSO on Horizon** — document browser handoff / deep-link edge cases for accounts that do not use password login
-2. **CI APK artifacts** — optional upload of Quest APK when CI runners can assemble `assembleQuestDebug` (needs JDK 17 + SDK + LFS/deps budget)
-3. **Device-farm e2e in CI** — wire `e2e-quest.sh` / `e2e-postlogin.sh` when a Quest farm serial is available
-4. **Share-intent / picker UX notes** — Horizon document picker often blocks adb `SEND`; keep FileProvider deeplink as the automated path and document manual picker steps for headset users
+1. **CI APK artifacts** — optional upload of Quest APK when CI runners can assemble `assembleQuestDebug` (needs JDK 17 + SDK + LFS/deps budget)
+2. **F-Droid honesty** — note GPL sideload packaging is not an F-Droid listing (unless/until one exists)
+3. **Community link** — Matrix/Discord only when a real channel exists (no placeholder invite)
 
 ## Out of scope (for now)
 
 - Play Store / App Lab distribution
 - Reimplementing Proton Drive crypto outside the GPL Android app
-- Closed-source binary reverse engineering
+- Guaranteeing every corporate IdP Conditional Access policy inside Horizon Browser

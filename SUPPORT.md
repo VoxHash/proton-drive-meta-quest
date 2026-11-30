@@ -18,7 +18,8 @@
 
 | Situation | Behavior |
 | --- | --- |
-| No Quest with state `device` | `quest-device.sh` exits **1**, prints `adb devices -l`; install/e2e scripts fail immediately |
+| No Quest with state `device` | `quest-device.sh` exits **1**, prints `adb devices -l` + multi-adb port hint; install/e2e scripts fail immediately |
+| `lsusb` shows Quest (`2833:5012`/`5013`) but default adb does not | Set `ANDROID_ADB_SERVER_PORT` to the daemon listing `product:eureka` / `model:Quest_3` |
 | Wireless ADB stubs `offline` | Treated as no device (same exit 1) until headset is awake/authorized |
 | Missing APK path to `install-quest.sh` | Device check runs first; then `APK not found` if device is present |
 | Horizon screencap / uiautomator blank | Expected for spatial panels — use `e2e-postlogin.sh` DB/logcat VERDICT |
