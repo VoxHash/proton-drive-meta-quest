@@ -2,19 +2,23 @@
 
 ## Unreleased
 
+## 1.2.0 — 2026-11-30
+
 ### Added
 
-- Patch `0004-quest-focus-menu.patch` — Quest nav-drawer **Focus** + `drive://proton.me/quest/focus` → Offline (downloaded media) with Horizon Focus hint (`QuestFocus` logcat)
-- `scripts/e2e-focus.sh` — APK Focus strings + Focus deeplink VERDICT on connected Quest
-- `docs/sso-horizon.md` + `scripts/e2e-sso-horizon.sh` — SSO deep-link (`protondrive://…/sso/login`), Custom Tabs, PC-assist edge cases
-- `docs/share-intent-picker.md` + `scripts/e2e-share-intent.sh` — SEND vs FileProvider `drive://` upload UX on Horizon
-- Ops alignment with protonvpn-meta-quest: `ANDROID_ADB_SERVER_PORT` in configuration / troubleshooting / README; multi-adb hint in `quest-device.sh`
+- `docs/sso-horizon.md` + `scripts/e2e-sso-horizon.sh` — SSO deep-link (`protondrive://…/sso/login`), Custom Tabs, PC-assist edge cases (`b0d5cb8`)
+- `docs/share-intent-picker.md` + `scripts/e2e-share-intent.sh` — SEND vs FileProvider `drive://` upload UX on Horizon (`b0d5cb8`)
+- Ops alignment with protonvpn-meta-quest: `ANDROID_ADB_SERVER_PORT` in configuration / troubleshooting / README; multi-adb hint in `quest-device.sh` (`b0d5cb8`)
+
+### Removed
+
+- Patch `0004-quest-focus-menu.patch` — Quest nav-drawer **Focus** entry and `drive://proton.me/quest/focus` deeplink
+- `scripts/e2e-focus.sh` and Focus-related docs/CI checks; use upstream **Available offline** for downloaded files; Horizon Focus remains OS window chrome
 
 ### Changed
 
-- ROADMAP: SSO + share-intent / picker + Focus milestones marked done
-- CONTRIBUTING / docs index / CLI / usage / architecture / troubleshooting updated for Focus + SSO + picker + multi-adb
-- `scripts/apply-quest-patch.sh` / `tests/test_scripts.sh` cover patch `0004`
+- `scripts/apply-quest-patch.sh` / `tests/test_scripts.sh` apply and assert patches `0001`–`0003` only
+- ROADMAP / README / usage / architecture / troubleshooting / CLI / CONTRIBUTING updated for Focus removal
 
 ## 1.1.0 — 2026-10-05
 

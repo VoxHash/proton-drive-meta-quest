@@ -16,7 +16,6 @@ Not affiliated with Proton AG or Meta Platforms. Proton Drive is a trademark of 
 - Production Proton endpoints (`proton.me` / `drive-api`)
 - Declares `com.oculus.supportedDevices` and landscape auth activities for headset keyboard
 - Real-device e2e script against connected Quest 3
-- Quest **Focus** nav entry + `drive://…/quest/focus` → Offline (downloaded media); Horizon Focus remains OS window chrome
 - Core Drive flows from upstream: Proton SRP auth, encrypted volume/share browse, download, upload
 
 ## Quick start
@@ -29,14 +28,13 @@ Not affiliated with Proton AG or Meta Platforms. Proton Drive is a trademark of 
 ./scripts/e2e-quest.sh
 ./scripts/e2e-sso-horizon.sh
 # After sign-in on the headset:
-./scripts/e2e-focus.sh
 ./scripts/e2e-postlogin.sh
 ./scripts/e2e-share-intent.sh
 ```
 
 In the headset: sign in with Proton **email and password** (preferred). Organization SSO works best-effort — see [docs/sso-horizon.md](docs/sso-horizon.md). If you get “incorrect password” despite a known-good account, Horizon’s keyboard likely mangled symbols — focus the password field and run `PROTON_PASSWORD='…' ./scripts/quest-enter-password.sh` from this PC.
 
-Post-login e2e proves browse/download and an unattended upload via FileProvider + `drive://` (Horizon screencap is often blank — trust `VERDICT.txt`). Focus: drawer **Focus** or `./scripts/e2e-focus.sh`. Picker/share UX: [docs/share-intent-picker.md](docs/share-intent-picker.md).
+Post-login e2e proves browse/download and an unattended upload via FileProvider + `drive://` (Horizon screencap is often blank — trust `VERDICT.txt`). Use nav drawer **Available offline** for downloaded files. Picker/share UX: [docs/share-intent-picker.md](docs/share-intent-picker.md).
 
 ## Installation
 
