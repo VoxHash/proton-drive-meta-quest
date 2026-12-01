@@ -6,6 +6,7 @@
 ./scripts/e2e-quest.sh
 ./scripts/e2e-sso-horizon.sh   # SSO resolve + Custom Tabs (no secrets)
 # After login on headset:
+./scripts/e2e-focus.sh         # Focus menu/deeplink → Offline (patch 0004)
 ./scripts/e2e-postlogin.sh
 ./scripts/e2e-share-intent.sh
 # Confirms MainActivity (not Login), Account/Volume/Link rows in db-drive,
@@ -13,5 +14,6 @@
 # FileProvider cache_tmp + drive:// VIEW (patch 0003).
 # Horizon screencap is often black — trust VERDICT.txt + db-browse-summary.txt.
 ls downloads/e2e-*/VERDICT.txt downloads/e2e-postlogin-*/VERDICT.txt \
-   downloads/e2e-sso-*/VERDICT.txt downloads/e2e-share-*/VERDICT.txt
+   downloads/e2e-focus-*/VERDICT.txt downloads/e2e-sso-*/VERDICT.txt \
+   downloads/e2e-share-*/VERDICT.txt
 ```

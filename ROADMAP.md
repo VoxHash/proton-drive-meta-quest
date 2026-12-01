@@ -15,6 +15,7 @@ Unofficial Meta Quest packaging for Proton Drive Android (GPL). Keep milestones 
 - SSO on Horizon docs — `protondrive://…/sso/login` deep-link / Custom Tabs / PC-assist edge cases (`docs/sso-horizon.md`, `scripts/e2e-sso-horizon.sh`)
 - Share-intent / picker UX notes — FileProvider deeplink vs Horizon picker confirm (`docs/share-intent-picker.md`, `scripts/e2e-share-intent.sh`)
 - Ops alignment with protonvpn-meta-quest — `ANDROID_ADB_SERVER_PORT` multi-adb hint in `quest-device.sh` / configuration / troubleshooting
+- Quest Focus menu + deeplink (patch `0004`) — Horizon Focus is OS chrome; in-app Focus opens Offline for downloaded content (`e2e-focus.sh`)
 
 ## Next
 

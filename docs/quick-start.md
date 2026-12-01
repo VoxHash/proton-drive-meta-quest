@@ -5,6 +5,7 @@
 ./scripts/e2e-quest.sh
 ./scripts/e2e-sso-horizon.sh
 # After email/password (or SSO) sign-in on the headset:
+./scripts/e2e-focus.sh
 ./scripts/e2e-postlogin.sh
 ```
 

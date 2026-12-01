@@ -14,3 +14,6 @@
 | `e2e-postlogin` fails on Login UI | Sign in on the headset first, then re-run |
 | Upload via adb `SEND` stuck | Horizon picker often blocks automation — use FileProvider + `drive://` path in `e2e-postlogin.sh` / `e2e-share-intent.sh` (patch `0003`); see [share-intent-picker.md](share-intent-picker.md) |
 | Screencap black / empty UI dump | Expected on Horizon spatial panels; trust `VERDICT.txt` + Drive DB summaries under `downloads/` |
+| No Focus in drawer | Rebuild/install Quest flavor (`assembleQuestDebug`); patch `0004` gates Focus on `FLAVOR == quest` |
+| Focus deeplink no log | Signed-in session required; `adb shell am start -a VIEW -d 'drive://proton.me/quest/focus' -n me.proton.android.drive.quest/me.proton.android.drive.ui.MainActivity`; check logcat `QuestFocus` |
+| Want theater-size panel | Use Horizon window **More options → Focus** (OS chrome). In-app Focus opens Offline + hint only |
